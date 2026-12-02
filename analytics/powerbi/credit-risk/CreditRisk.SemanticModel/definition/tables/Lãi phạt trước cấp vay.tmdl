@@ -1,0 +1,28 @@
+table 'Lãi phạt trước cấp vay'
+	lineageTag: f27c5d5d-12dc-5067-ab3f-7d7682d217bd
+
+	column 'SignalKey'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SignalKey
+		lineageTag: 51fc6f71-7af4-5439-89b1-0b4d4de0f73e
+
+	column 'Tín hiệu'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tín hiệu
+		lineageTag: b2255b5f-9635-5dd2-982e-c9584e605b72
+
+	partition 'Lãi phạt trước cấp vay' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("M9Dxzji8JS9dIT0jUyEv4+GutXlchjrOhzcr5BxenKlQABRZWMIFAA==", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"SignalKey", "Tín hiệu"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"SignalKey", Int64.Type}, {"Tín hiệu", type text}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table

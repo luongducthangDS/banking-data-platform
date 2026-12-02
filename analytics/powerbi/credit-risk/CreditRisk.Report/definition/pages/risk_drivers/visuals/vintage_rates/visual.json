@@ -1,0 +1,174 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "vintage_rates",
+  "position": {
+    "x": 645,
+    "y": 188,
+    "width": 611,
+    "height": 230,
+    "z": 5,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Năm cấp vay"
+                    }
+                  },
+                  "Property": "Năm"
+                }
+              },
+              "queryRef": "Năm cấp vay.Năm",
+              "nativeQueryRef": "Năm",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tỷ lệ đủ mẫu"
+                }
+              },
+              "queryRef": "Loans.Tỷ lệ đủ mẫu",
+              "nativeQueryRef": "Tỷ lệ đủ mẫu"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lãi phạt trước cấp vay"
+                    }
+                  },
+                  "Property": "Tín hiệu"
+                }
+              },
+              "queryRef": "Lãi phạt trước cấp vay.Tín hiệu",
+              "nativeQueryRef": "Tín hiệu"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Số khoản vay"
+                }
+              },
+              "queryRef": "Loans.Số khoản vay",
+              "nativeQueryRef": "Số khoản vay"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Số khoản có trạng thái xấu"
+                }
+              },
+              "queryRef": "Loans.Số khoản có trạng thái xấu",
+              "nativeQueryRef": "Số khoản có trạng thái xấu"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Năm cấp vay"
+                  }
+                },
+                "Property": "Năm"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tỷ lệ theo năm cấp và tín hiệu'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'straight'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "overall": [
+    {
+      "group": 0,
+      "loans": 682,
+      "adverse": 76,
+      "principal": 103261740,
+      "rate": 0.111437,
+      "display_rate": 0.111437,
+      "delta_pp": 0.0
+    }
+  ],
+  "by_signal": [
+    {
+      "group": 0,
+      "loans": 653,
+      "adverse": 50,
+      "principal": 97512240,
+      "rate": 0.07657,
+      "display_rate": 0.07657,
+      "delta_pp": -3.486727
+    },
+    {
+      "group": 1,
+      "loans": 29,
+      "adverse": 26,
+      "principal": 5749500,
+      "rate": 0.896552,
+      "display_rate": 0.896552,
+      "delta_pp": 78.511477
+    }
+  ],
+  "completed_by_signal": [
+    {
+      "group": 0,
+      "loans": 226,
+      "adverse": 24,
+      "principal": 21879492,
+      "rate": 0.106195,
+      "display_rate": 0.106195,
+      "delta_pp": -2.628394
+    },
+    {
+      "group": 1,
+      "loans": 8,
+      "adverse": 7,
+      "principal": 1086072,
+      "rate": 0.875,
+      "display_rate": null,
+      "delta_pp": null
+    }
+  ],
+  "by_year": [
+    {
+      "group": 1993,
+      "loans": 20,
+      "adverse": 4,
+      "principal": 2619276,
+      "rate": 0.2,
+      "display_rate": 0.2,
+      "delta_pp": 8.856305
+    },
+    {
+      "group": 1994,
+      "loans": 101,
+      "adverse": 14,
+      "principal": 13379904,
+      "rate": 0.138614,
+      "display_rate": 0.138614,
+      "delta_pp": 2.717691
+    },
+    {
+      "group": 1995,
+      "loans": 90,
+      "adverse": 12,
+      "principal": 13344372,
+      "rate": 0.133333,
+      "display_rate": 0.133333,
+      "delta_pp": 2.189638
+    },
+    {
+      "group": 1996,
+      "loans": 117,
+      "adverse": 16,
+      "principal": 18317676,
+      "rate": 0.136752,
+      "display_rate": 0.136752,
+      "delta_pp": 2.531519
+    },
+    {
+      "group": 1997,
+      "loans": 196,
+      "adverse": 26,
+      "principal": 30731364,
+      "rate": 0.132653,
+      "display_rate": 0.132653,
+      "delta_pp": 2.121611
+    },
+    {
+      "group": 1998,
+      "loans": 158,
+      "adverse": 4,
+      "principal": 24869148,
+      "rate": 0.025316,
+      "display_rate": 0.025316,
+      "delta_pp": -8.612049
+    }
+  ],
+  "by_band": [
+    {
+      "group": 1,
+      "loans": 126,
+      "adverse": 5,
+      "principal": 4023816,
+      "rate": 0.039683,
+      "display_rate": 0.039683,
+      "delta_pp": -7.175441
+    },
+    {
+      "group": 2,
+      "loans": 269,
+      "adverse": 26,
+      "principal": 24871128,
+      "rate": 0.096654,
+      "display_rate": 0.096654,
+      "delta_pp": -1.478268
+    },
+    {
+      "group": 3,
+      "loans": 205,
+      "adverse": 28,
+      "principal": 42983400,
+      "rate": 0.136585,
+      "display_rate": 0.136585,
+      "delta_pp": 2.514842
+    },
+    {
+      "group": 4,
+      "loans": 82,
+      "adverse": 17,
+      "principal": 31383396,
+      "rate": 0.207317,
+      "display_rate": 0.207317,
+      "delta_pp": 9.588012
+    }
+  ],
+  "completed_1996_by_signal": [
+    {
+      "group": 0,
+      "loans": 35,
+      "adverse": 6,
+      "principal": 3058200,
+      "rate": 0.171429,
+      "display_rate": 0.171429,
+      "delta_pp": 0.0
+    }
+  ],
+  "qa_cases": [
+    {
+      "id": 1,
+      "scenario": "Toàn danh mục",
+      "year": 0,
+      "stage": "Tất cả",
+      "signal": -1,
+      "band": 0,
+      "loans": 682,
+      "adverse": 76,
+      "display_rate": 0.11143695014662756
+    },
+    {
+      "id": 2,
+      "scenario": "Không ghi nhận lãi phạt",
+      "year": 0,
+      "stage": "Tất cả",
+      "signal": 0,
+      "band": 0,
+      "loans": 653,
+      "adverse": 50,
+      "display_rate": 0.07656967840735068
+    },
+    {
+      "id": 3,
+      "scenario": "Có lãi phạt trước cấp",
+      "year": 0,
+      "stage": "Tất cả",
+      "signal": 1,
+      "band": 0,
+      "loans": 29,
+      "adverse": 26,
+      "display_rate": 0.896551724137931
+    },
+    {
+      "id": 4,
+      "scenario": "Đã kết thúc",
+      "year": 0,
+      "stage": "Đã kết thúc",
+      "signal": -1,
+      "band": 0,
+      "loans": 234,
+      "adverse": 31,
+      "display_rate": 0.13247863247863248
+    },
+    {
+      "id": 5,
+      "scenario": "Đã kết thúc · có lãi phạt",
+      "year": 0,
+      "stage": "Đã kết thúc",
+      "signal": 1,
+      "band": 0,
+      "loans": 8,
+      "adverse": 7,
+      "display_rate": null
+    },
+    {
+      "id": 6,
+      "scenario": "Năm 1996 · đã kết thúc",
+      "year": 1996,
+      "stage": "Đã kết thúc",
+      "signal": -1,
+      "band": 0,
+      "loans": 35,
+      "adverse": 6,
+      "display_rate": 0.17142857142857143
+    },
+    {
+      "id": 7,
+      "scenario": "Năm 1993 · còn hiệu lực",
+      "year": 1993,
+      "stage": "Còn hiệu lực",
+      "signal": -1,
+      "band": 0,
+      "loans": 0,
+      "adverse": 0,
+      "display_rate": null
+    },
+    {
+      "id": 8,
+      "scenario": "Từ 300 nghìn CZK",
+      "year": 0,
+      "stage": "Tất cả",
+      "signal": -1,
+      "band": 4,
+      "loans": 82,
+      "adverse": 17,
+      "display_rate": 0.2073170731707317
+    }
+  ]
+}

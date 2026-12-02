@@ -1,0 +1,29 @@
+table 'Quy mô khoản vay'
+	lineageTag: 8e1ccd82-b86d-5ebc-bfdb-bdcbc8a33184
+
+	column 'BandKey'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: BandKey
+		lineageTag: a91dc720-b6df-558e-9eaf-96623e9c31a1
+
+	column 'Nhóm tiền gốc (CZK)'
+		dataType: string
+		sortByColumn: 'BandKey'
+		summarizeBy: none
+		sourceColumn: Nhóm tiền gốc (CZK)
+		lineageTag: f773a937-866d-54c8-80a0-8f14b1f47589
+
+	partition 'Quy mô khoản vay' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("M9SxUTA1UMhLzzi8Jo/LSMfU4FHDZBtDhJCxjiFEzNgALmaiE/Jw92oFJBEA", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"BandKey", "Nhóm tiền gốc (CZK)"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"BandKey", Int64.Type}, {"Nhóm tiền gốc (CZK)", type text}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table

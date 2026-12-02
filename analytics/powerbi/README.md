@@ -1,5 +1,7 @@
 # Power BI dashboard: cách dựng
 
+Báo cáo [Rủi ro khoản vay](credit-risk/README.md) có project Power BI riêng, dữ liệu nhúng và các truy vấn đối soát. Phần dưới mô tả thiết kế tổng quan kết nối với kho PostgreSQL.
+
 File `.pbix` dựng tay trong Power BI Desktop (không sinh được bằng code). Mọi logic nằm ở dbt; Power BI chỉ đọc mart và có vài measure DAX.
 
 ## 1. Kết nối

@@ -1,0 +1,35 @@
+table 'Trạng thái'
+	lineageTag: e7f04278-186f-5bcd-ba0b-fddde153dcf6
+
+	column 'StatusKey'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: StatusKey
+		lineageTag: 5f5919ca-dca0-58ee-83c7-47e727d1b2ab
+
+	column 'Vòng đời'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Vòng đời
+		lineageTag: 0d8737b9-0f03-54d6-85ef-ee48956c7046
+
+	column 'Adverse'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Adverse
+		lineageTag: 5a1aaf4d-0dab-5ec4-82e1-74a8b6c389bf
+
+	partition 'Trạng thái' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("c9Q5MuHwYoXsh7v2lyiUZBzelaxjwOWEKWjI5azjfHhTnkJG5sPd7aUKOQ93bwQpdcEiasgFAA==", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"StatusKey", "Vòng đời", "Adverse"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"StatusKey", type text}, {"Vòng đời", type text}, {"Adverse", Int64.Type}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table

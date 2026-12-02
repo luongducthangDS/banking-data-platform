@@ -8,6 +8,12 @@
 - Đã push public: `github.com/luongducthangDS/banking-data-platform` (nhánh `main`); `.env`, `data/`, `landing/` và logs không lên remote.
 - Số liệu và việc còn lại: `docs/PROGRESS.md`.
 
+## 2026-12-02 — Power BI CreditRisk cho hồ sơ TPBank DA
+
+- `analytics/powerbi/credit-risk/CreditRisk.pbip` có ba trang Danh mục, Tín hiệu trước cấp, Đối soát SQL và DAX. Dữ liệu nhúng dùng số khoản và tổng tiền theo nhóm, bao phủ 682 khoản vay. Mô hình gồm một fact, bốn dimension và bảng kịch bản kiểm tra độc lập. Đã kiểm tra 29 file theo schema Microsoft và đối soát SQL từ 1.056.320 giao dịch nguồn.
+- Kết quả phân nhóm theo lãi phạt là 26/29 và 50/653. Tỷ lệ 30/575 trong `reports/insights.md` là nhóm không có cả lãi phạt lẫn tín hiệu số dư thấp. Nhóm có lãi phạt khi chỉ lọc khoản đã kết thúc còn 8 khoản; report giữ số đếm, ẩn tỷ lệ nhóm dưới 10.
+- Power BI Desktop dùng compatibility level 1606. Refresh Full và DAX khớp SQL 8/8. Ảnh các trang và hai trạng thái lọc ở `analytics/powerbi/credit-risk/screenshots/`. README gốc và README case study dẫn trực tiếp tới báo cáo, ảnh và kết quả đối soát.
+
 ## Gotchas
 - Postgres ở cổng **5433** (máy có Supabase local ở 54322). User ghi `bank`/`bank`; assistant và dq-api dùng `analyst_ro` (chỉ đọc core, marts, dq, recon).
 - dbt-core 1.12: test generic phải viết dạng `{accepted_values: {arguments: {values: [...]}}}`.

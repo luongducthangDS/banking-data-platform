@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "kpis",
+  "position": {
+    "x": 24,
+    "y": 188,
+    "width": 1232,
+    "height": 105,
+    "z": 4,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Số khoản vay"
+                }
+              },
+              "queryRef": "Loans.Số khoản vay",
+              "nativeQueryRef": "Số khoản vay"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Số khoản có trạng thái xấu"
+                }
+              },
+              "queryRef": "Loans.Số khoản có trạng thái xấu",
+              "nativeQueryRef": "Số khoản có trạng thái xấu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tỷ lệ trạng thái xấu"
+                }
+              },
+              "queryRef": "Loans.Tỷ lệ trạng thái xấu",
+              "nativeQueryRef": "Tỷ lệ trạng thái xấu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tiền gốc cấp vay (CZK)"
+                }
+              },
+              "queryRef": "Loans.Tiền gốc cấp vay (CZK)",
+              "nativeQueryRef": "Tiền gốc cấp vay (CZK)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    }
+  }
+}

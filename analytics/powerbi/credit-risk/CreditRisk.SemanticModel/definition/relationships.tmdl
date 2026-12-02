@@ -1,0 +1,15 @@
+relationship 51e6f26f-80ef-54e0-b6bd-be71c35a7fb3
+	fromColumn: Loans.GrantYear
+	toColumn: 'Năm cấp vay'.'Năm'
+
+relationship f27ba6e4-b639-5c7b-960f-bed701e25863
+	fromColumn: Loans.BandKey
+	toColumn: 'Quy mô khoản vay'.'BandKey'
+
+relationship 57dbf660-ae20-574e-adcd-3559d163f8ff
+	fromColumn: Loans.SignalKey
+	toColumn: 'Lãi phạt trước cấp vay'.'SignalKey'
+
+relationship 105f4a60-49e5-551b-a0a3-ce45e19219f2
+	fromColumn: Loans.StatusKey
+	toColumn: 'Trạng thái'.'StatusKey'

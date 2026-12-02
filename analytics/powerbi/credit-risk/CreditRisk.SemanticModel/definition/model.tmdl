@@ -1,0 +1,15 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+annotation PBI_QueryOrder = ["Loans", "Năm cấp vay", "Quy mô khoản vay", "Lãi phạt trước cấp vay", "Trạng thái", "Đối soát SQL"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'Loans'
+ref table 'Năm cấp vay'
+ref table 'Quy mô khoản vay'
+ref table 'Lãi phạt trước cấp vay'
+ref table 'Trạng thái'
+ref table 'Đối soát SQL'

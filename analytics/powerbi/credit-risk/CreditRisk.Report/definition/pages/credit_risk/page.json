@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "credit_risk",
+  "displayName": "Danh mục",
+  "displayOption": "FitToPage",
+  "height": 760,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EEF3F4'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

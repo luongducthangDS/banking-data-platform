@@ -1,0 +1,76 @@
+table 'Đối soát SQL'
+	lineageTag: ddd77e5c-6025-5807-819f-225fddc8ae78
+
+	column 'CaseKey'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CaseKey
+		lineageTag: fd6d8842-fcf5-597b-bee8-7678f590414a
+
+	column 'Kịch bản'
+		dataType: string
+		sortByColumn: 'CaseKey'
+		summarizeBy: none
+		sourceColumn: Kịch bản
+		lineageTag: d7205453-5c70-56b9-8c6c-5fa64f2fc949
+
+	column 'CheckYear'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CheckYear
+		lineageTag: bdbea0ec-b237-5256-a84d-d28ec09973f3
+
+	column 'CheckStage'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CheckStage
+		lineageTag: 3be2753b-f56a-5262-9b40-4ca6438d6c5e
+
+	column 'CheckSignal'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CheckSignal
+		lineageTag: 9c2fb387-ca4a-5dda-8233-20486ff06774
+
+	column 'CheckBand'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CheckBand
+		lineageTag: ee48cf9c-9a05-5347-baaf-fc9d687f8d74
+
+	column 'Khoản vay SQL'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Khoản vay SQL
+		lineageTag: 19dfdc01-8d74-588c-b428-fd26ff3ad398
+
+	column 'Trạng thái xấu SQL'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Trạng thái xấu SQL
+		lineageTag: 4ee9af49-5438-5da6-814b-5605e81bd524
+
+	column 'Tỷ lệ hiện SQL'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: Tỷ lệ hiện SQL
+		lineageTag: 2ae15a29-c78a-57ab-bf4e-2564bf76b7c9
+
+	partition 'Đối soát SQL' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("dZHLSkMxEIb3eYp5gLHkOslZd1lw1ZU7OUJTbGOR+gQu3OrajVK6UsEbCOcsBFN8j7yJyRGqbZXAMJnk//hnRuDwJN4EODoMHqapXdbIcZia5Rzq1CxwT+Q7OYmWkPeEEFpRZbjQRNIaYhIHPr6GEYz8GIJPzUOASVyMYZbz2/kmjBeWUWhy0uOWDFVkneZWGU6OKezHl99qmJ9+Pqb2ui7y5WwTVozJCmXx5SoyRliphbKVEkzj6jIu4Dg17xniY1O62il1vUmlUYnSm5LaOlpHx8yOBD7eoN70+Be4cB1aZIT7q/MpiKqiIl1dbX/MD//4Uga7iVuhpTPrqJhdM9W3necAfpzaizOYpPapg5ZJbpc7ajnM5TG2d6A4hzDy8T5A/2Cws3aNeevCZg8yL0jYn8C+AA==", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"CaseKey", "Kịch bản", "CheckYear", "CheckStage", "CheckSignal", "CheckBand", "Khoản vay SQL", "Trạng thái xấu SQL", "Tỷ lệ hiện SQL"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"CaseKey", Int64.Type}, {"Kịch bản", type text}, {"CheckYear", Int64.Type}, {"CheckStage", type text}, {"CheckSignal", Int64.Type}, {"CheckBand", Int64.Type}, {"Khoản vay SQL", Int64.Type}, {"Trạng thái xấu SQL", Int64.Type}, {"Tỷ lệ hiện SQL", type number}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table

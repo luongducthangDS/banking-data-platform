@@ -1,0 +1,147 @@
+table 'Loans'
+	lineageTag: 87ac4f2d-4ac0-5d49-9895-b50140ca9e5f
+
+	measure 'Số khoản vay' = COALESCE ( SUM ( Loans[LoanCount] ), 0 )
+		formatString: #,0
+		lineageTag: 93287be6-2a09-5bfa-b967-927e459d2a76
+
+	measure 'Tiền gốc cấp vay (CZK)' = SUM ( Loans[Principal] )
+		formatString: #,0
+		lineageTag: 30b43225-6541-554a-990e-38e1deda3234
+
+	measure 'Số khoản có trạng thái xấu' = CALCULATE ( [Số khoản vay], KEEPFILTERS ( 'Trạng thái'[Adverse] = 1 ) ) + 0
+		formatString: #,0
+		lineageTag: 62811b34-6f71-5a0b-9e13-5bd228757f56
+
+	measure 'Tỷ lệ trạng thái xấu' = DIVIDE ( [Số khoản có trạng thái xấu], [Số khoản vay] )
+		formatString: 0.0%
+		lineageTag: 4e8ffa24-db60-59b1-a5b2-61f12e5ff0f8
+
+	measure 'Tỷ lệ đủ mẫu' = IF ( [Số khoản vay] >= 10, [Tỷ lệ trạng thái xấu] )
+		formatString: 0.0%
+		lineageTag: 8842ca70-dfee-531a-a73d-0a2a9884132d
+
+	measure 'Tỷ lệ cùng bộ lọc' = CALCULATE ( [Tỷ lệ trạng thái xấu], REMOVEFILTERS ( 'Lãi phạt trước cấp vay' ) )
+		formatString: 0.0%
+		lineageTag: 6d263301-b275-5892-95d0-57139c302b60
+
+	measure 'Chênh lệch so với nền (đpt)' =
+			VAR SegmentRate = [Tỷ lệ đủ mẫu]
+			VAR Baseline = [Tỷ lệ cùng bộ lọc]
+			RETURN IF ( NOT ISBLANK ( SegmentRate ), 100 * ( SegmentRate - Baseline ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: e34cf746-5863-54fc-8ac4-1e0b7bce03d8
+
+	measure 'Khoản vay DAX' =
+			VAR CheckYear = SELECTEDVALUE ( 'Đối soát SQL'[CheckYear] )
+			VAR CheckStage = SELECTEDVALUE ( 'Đối soát SQL'[CheckStage] )
+			VAR CheckSignal = SELECTEDVALUE ( 'Đối soát SQL'[CheckSignal] )
+			VAR CheckBand = SELECTEDVALUE ( 'Đối soát SQL'[CheckBand] )
+			RETURN IF ( HASONEVALUE ( 'Đối soát SQL'[Kịch bản] ),
+			    CALCULATE ( [Số khoản vay],
+			        FILTER ( ALL ( 'Năm cấp vay'[Năm] ), CheckYear = 0 || 'Năm cấp vay'[Năm] = CheckYear ),
+			        FILTER ( ALL ( 'Trạng thái'[Vòng đời] ), CheckStage = "Tất cả" || 'Trạng thái'[Vòng đời] = CheckStage ),
+			        FILTER ( ALL ( 'Lãi phạt trước cấp vay'[SignalKey] ), CheckSignal = -1 || 'Lãi phạt trước cấp vay'[SignalKey] = CheckSignal ),
+			        FILTER ( ALL ( 'Quy mô khoản vay'[BandKey] ), CheckBand = 0 || 'Quy mô khoản vay'[BandKey] = CheckBand )
+			    )
+			)
+		formatString: #,0
+		lineageTag: b72a2f11-7333-5d52-b6f2-64a5dbf792ec
+
+	measure 'Trạng thái xấu DAX' =
+			VAR CheckYear = SELECTEDVALUE ( 'Đối soát SQL'[CheckYear] )
+			VAR CheckStage = SELECTEDVALUE ( 'Đối soát SQL'[CheckStage] )
+			VAR CheckSignal = SELECTEDVALUE ( 'Đối soát SQL'[CheckSignal] )
+			VAR CheckBand = SELECTEDVALUE ( 'Đối soát SQL'[CheckBand] )
+			RETURN IF ( HASONEVALUE ( 'Đối soát SQL'[Kịch bản] ),
+			    CALCULATE ( [Số khoản có trạng thái xấu],
+			        FILTER ( ALL ( 'Năm cấp vay'[Năm] ), CheckYear = 0 || 'Năm cấp vay'[Năm] = CheckYear ),
+			        FILTER ( ALL ( 'Trạng thái'[Vòng đời] ), CheckStage = "Tất cả" || 'Trạng thái'[Vòng đời] = CheckStage ),
+			        FILTER ( ALL ( 'Lãi phạt trước cấp vay'[SignalKey] ), CheckSignal = -1 || 'Lãi phạt trước cấp vay'[SignalKey] = CheckSignal ),
+			        FILTER ( ALL ( 'Quy mô khoản vay'[BandKey] ), CheckBand = 0 || 'Quy mô khoản vay'[BandKey] = CheckBand )
+			    )
+			)
+		formatString: #,0
+		lineageTag: e17226e8-4fe5-5790-b974-762fb73daec4
+
+	measure 'Tỷ lệ hiện DAX' =
+			VAR CheckYear = SELECTEDVALUE ( 'Đối soát SQL'[CheckYear] )
+			VAR CheckStage = SELECTEDVALUE ( 'Đối soát SQL'[CheckStage] )
+			VAR CheckSignal = SELECTEDVALUE ( 'Đối soát SQL'[CheckSignal] )
+			VAR CheckBand = SELECTEDVALUE ( 'Đối soát SQL'[CheckBand] )
+			RETURN IF ( HASONEVALUE ( 'Đối soát SQL'[Kịch bản] ),
+			    CALCULATE ( [Tỷ lệ đủ mẫu],
+			        FILTER ( ALL ( 'Năm cấp vay'[Năm] ), CheckYear = 0 || 'Năm cấp vay'[Năm] = CheckYear ),
+			        FILTER ( ALL ( 'Trạng thái'[Vòng đời] ), CheckStage = "Tất cả" || 'Trạng thái'[Vòng đời] = CheckStage ),
+			        FILTER ( ALL ( 'Lãi phạt trước cấp vay'[SignalKey] ), CheckSignal = -1 || 'Lãi phạt trước cấp vay'[SignalKey] = CheckSignal ),
+			        FILTER ( ALL ( 'Quy mô khoản vay'[BandKey] ), CheckBand = 0 || 'Quy mô khoản vay'[BandKey] = CheckBand )
+			    )
+			)
+		formatString: 0.0%
+		lineageTag: a8365e74-f47e-5e2e-88ff-fa969604fa9c
+
+	measure 'Kết quả QA' =
+			VAR Expected = SELECTEDVALUE ( 'Đối soát SQL'[Tỷ lệ hiện SQL] )
+			VAR Actual = [Tỷ lệ hiện DAX]
+			VAR RateMatches = IF ( ISBLANK ( Expected ), ISBLANK ( Actual ),
+			    NOT ISBLANK ( Actual ) && ABS ( Actual - Expected ) < 0.0000001 )
+			RETURN IF ( HASONEVALUE ( 'Đối soát SQL'[Kịch bản] ), IF (
+			    [Khoản vay DAX] = SELECTEDVALUE ( 'Đối soát SQL'[Khoản vay SQL] ) &&
+			    [Trạng thái xấu DAX] = SELECTEDVALUE ( 'Đối soát SQL'[Trạng thái xấu SQL] ) && RateMatches,
+			    "Khớp", "Lệch" ) )
+		lineageTag: daf0c316-2af1-5918-b659-b444abbc8fdf
+
+	column 'GrantYear'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: GrantYear
+		lineageTag: d1467954-c9f0-526b-b1c9-7378d142ae3b
+
+	column 'BandKey'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: BandKey
+		lineageTag: 3f83f46d-eea1-5f0d-a7d3-a70cac243014
+
+	column 'SignalKey'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SignalKey
+		lineageTag: 5346f7ed-54ae-5984-9adf-a0d500fa6f36
+
+	column 'StatusKey'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: StatusKey
+		lineageTag: 404d12cc-eed3-5d6d-a533-4203dffb9597
+
+	column 'LoanCount'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LoanCount
+		lineageTag: 6431fb60-b640-5e45-a22e-1989aca694b0
+
+	column 'Principal'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Principal
+		lineageTag: c43bbdc3-a89c-5e80-8db0-8b38f0d4daf1
+
+	partition 'Loans' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("TZRLkuQwCAX3cxYW/IWW09X3P1M/GankjR2RAQalwDKnkRDTf8KbB1f9k8X0YZPKk/3FfvCUoazczJ44pwqvyMt+8FUZPtyb+WaeHp3ru64Mctcqv/AJnHbiuhcrsmA045c+3aSLvtgHtaxm3WxZVShUtBp10xKkU9YBL/2hJLGSEL3wQ0WCA0q9In/xScVRbrYg2yhysmQzf+oopVqOF/ssBivMl63veen0h8WRM5E8rLtpuJIhu2vEliPocATO7JeubjRzny+2nEGBawm97BdPdYkbJ083c+bcRVrYspAx1C9cN6WDs0ckti6YRcsz6xspz1VZpHJdtiobjjx2N+1mknnYt/aRY5LScnLLgY+U2SJyD47RZOZXGLphMsPceUM9YiFMtpy8wpjjHQnbsCOCe3nRR5nhgHVYK8OEzcNs94jB0eLL8EXcQQinviJ/8RxhMfKw1hOcdk7YekTJY+Y4XX79KM/xjZQVSZZXhu8erWpP99gelSnRTtaFSMZY5qwTqSdS0DZrXbpGYHq8Az9YNvJRPHsJx5YGvRKa3+SeCuEaN241iW1KwQg0a2luVFNch176SGOU5sM6W1bh3HAvnFBhTO2ktzX8UsS9Rh7YirDq2tpq2zDcLduU3ptFt8zcK1fn4PgDyMC2b9rNx0oP9eIv7gsS7FPtSvt6i7KwT6247r+BxzzVfQ9HwhEK/QE=", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"GrantYear", "BandKey", "SignalKey", "StatusKey", "LoanCount", "Principal"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"GrantYear", Int64.Type}, {"BandKey", Int64.Type}, {"SignalKey", Int64.Type}, {"StatusKey", type text}, {"LoanCount", Int64.Type}, {"Principal", Int64.Type}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table

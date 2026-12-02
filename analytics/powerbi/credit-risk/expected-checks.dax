@@ -1,0 +1,44 @@
+// Run in DAX Query View after refreshing CreditRisk.pbip.
+// The eight scenarios must match SQL, including BLANK for the small and empty groups.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Đối soát SQL'[CaseKey],
+    'Đối soát SQL'[Kịch bản],
+    'Đối soát SQL'[Khoản vay SQL],
+    'Đối soát SQL'[Trạng thái xấu SQL],
+    'Đối soát SQL'[Tỷ lệ hiện SQL],
+    "Khoản vay DAX", [Khoản vay DAX],
+    "Trạng thái xấu DAX", [Trạng thái xấu DAX],
+    "Tỷ lệ hiện DAX", [Tỷ lệ hiện DAX],
+    "QA", [Kết quả QA]
+)
+ORDER BY 'Đối soát SQL'[CaseKey]
+
+// All rows: 682 loans, 76 adverse, 11.1437%.
+EVALUATE
+ROW ( "Loans", [Số khoản vay], "Adverse", [Số khoản có trạng thái xấu], "Rate", [Tỷ lệ trạng thái xấu] )
+
+// No penalty: 653 / 50 / 7.65697%. Prior penalty: 29 / 26 / 89.65517%.
+// Baseline on both rows: 76 / 682. Differences: -3.4867 and +78.5115 percentage points.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Lãi phạt trước cấp vay'[Tín hiệu],
+    "Loans", [Số khoản vay],
+    "Adverse", [Số khoản có trạng thái xấu],
+    "Rate", [Tỷ lệ đủ mẫu],
+    "Baseline", [Tỷ lệ cùng bộ lọc],
+    "Delta pp", [Chênh lệch so với nền (đpt)]
+)
+
+// Completed only: baseline 31 / 234. Prior-penalty row has 8 loans and 7 adverse;
+// its displayed rate and difference are blank.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Lãi phạt trước cấp vay'[Tín hiệu],
+    TREATAS ( { "Đã kết thúc" }, 'Trạng thái'[Vòng đời] ),
+    "Loans", [Số khoản vay],
+    "Adverse", [Số khoản có trạng thái xấu],
+    "Rate", [Tỷ lệ đủ mẫu],
+    "Baseline", [Tỷ lệ cùng bộ lọc],
+    "Delta pp", [Chênh lệch so với nền (đpt)]
+)

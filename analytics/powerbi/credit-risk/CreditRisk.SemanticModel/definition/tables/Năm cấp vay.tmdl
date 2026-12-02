@@ -1,0 +1,21 @@
+table 'Năm cấp vay'
+	lineageTag: fb2fa4b5-a680-58f1-a879-0df84ee02940
+
+	column 'Năm'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Năm
+		lineageTag: 5f6a1f62-ab6e-52d5-9b02-b7a929577f8c
+
+	partition 'Năm cấp vay' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("M7S0NOYytLQ0ARGmIMIMRJiDCAsuAA==", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"Năm"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"Năm", Int64.Type}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table

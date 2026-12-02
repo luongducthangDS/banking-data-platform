@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "signal_rates",
+  "position": {
+    "x": 24,
+    "y": 188,
+    "width": 605,
+    "height": 230,
+    "z": 4,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lãi phạt trước cấp vay"
+                    }
+                  },
+                  "Property": "Tín hiệu"
+                }
+              },
+              "queryRef": "Lãi phạt trước cấp vay.Tín hiệu",
+              "nativeQueryRef": "Tín hiệu",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tỷ lệ đủ mẫu"
+                }
+              },
+              "queryRef": "Loans.Tỷ lệ đủ mẫu",
+              "nativeQueryRef": "Tỷ lệ đủ mẫu"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Số khoản vay"
+                }
+              },
+              "queryRef": "Loans.Số khoản vay",
+              "nativeQueryRef": "Số khoản vay"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Số khoản có trạng thái xấu"
+                }
+              },
+              "queryRef": "Loans.Số khoản có trạng thái xấu",
+              "nativeQueryRef": "Số khoản có trạng thái xấu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tỷ lệ cùng bộ lọc"
+                }
+              },
+              "queryRef": "Loans.Tỷ lệ cùng bộ lọc",
+              "nativeQueryRef": "Tỷ lệ cùng bộ lọc"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Lãi phạt trước cấp vay"
+                  }
+                },
+                "Property": "Tín hiệu"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tỷ lệ theo tín hiệu'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

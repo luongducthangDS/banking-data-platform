@@ -1,0 +1,12 @@
+{
+  "name": "Credit risk",
+  "dataColors": [
+    "#236D65",
+    "#A65027",
+    "#346486",
+    "#6656A1"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172A34",
+  "tableAccent": "#236D65"
+}

@@ -1,0 +1,203 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "qa_checks",
+  "position": {
+    "x": 24,
+    "y": 226,
+    "width": 1232,
+    "height": 399,
+    "z": 2,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Đối soát SQL"
+                    }
+                  },
+                  "Property": "Kịch bản"
+                }
+              },
+              "queryRef": "Đối soát SQL.Kịch bản",
+              "nativeQueryRef": "Kịch bản"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Đối soát SQL"
+                    }
+                  },
+                  "Property": "Khoản vay SQL"
+                }
+              },
+              "queryRef": "Đối soát SQL.Khoản vay SQL",
+              "nativeQueryRef": "Khoản vay SQL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Khoản vay DAX"
+                }
+              },
+              "queryRef": "Loans.Khoản vay DAX",
+              "nativeQueryRef": "Khoản vay DAX"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Đối soát SQL"
+                    }
+                  },
+                  "Property": "Trạng thái xấu SQL"
+                }
+              },
+              "queryRef": "Đối soát SQL.Trạng thái xấu SQL",
+              "nativeQueryRef": "Trạng thái xấu SQL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Trạng thái xấu DAX"
+                }
+              },
+              "queryRef": "Loans.Trạng thái xấu DAX",
+              "nativeQueryRef": "Trạng thái xấu DAX"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Đối soát SQL"
+                    }
+                  },
+                  "Property": "Tỷ lệ hiện SQL"
+                }
+              },
+              "queryRef": "Đối soát SQL.Tỷ lệ hiện SQL",
+              "nativeQueryRef": "Tỷ lệ hiện SQL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tỷ lệ hiện DAX"
+                }
+              },
+              "queryRef": "Loans.Tỷ lệ hiện DAX",
+              "nativeQueryRef": "Tỷ lệ hiện DAX"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Kết quả QA"
+                }
+              },
+              "queryRef": "Loans.Kết quả QA",
+              "nativeQueryRef": "Kết quả QA"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Đối soát SQL"
+                  }
+                },
+                "Property": "Kịch bản"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kết quả SQL, kết quả DAX và trạng thái đối soát'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

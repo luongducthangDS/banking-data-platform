@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "risk_by_band",
+  "position": {
+    "x": 645,
+    "y": 309,
+    "width": 611,
+    "height": 318,
+    "z": 6,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quy mô khoản vay"
+                    }
+                  },
+                  "Property": "Nhóm tiền gốc (CZK)"
+                }
+              },
+              "queryRef": "Quy mô khoản vay.Nhóm tiền gốc (CZK)",
+              "nativeQueryRef": "Nhóm tiền gốc (CZK)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tỷ lệ đủ mẫu"
+                }
+              },
+              "queryRef": "Loans.Tỷ lệ đủ mẫu",
+              "nativeQueryRef": "Tỷ lệ đủ mẫu"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Số khoản vay"
+                }
+              },
+              "queryRef": "Loans.Số khoản vay",
+              "nativeQueryRef": "Số khoản vay"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Số khoản có trạng thái xấu"
+                }
+              },
+              "queryRef": "Loans.Số khoản có trạng thái xấu",
+              "nativeQueryRef": "Số khoản có trạng thái xấu"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Quy mô khoản vay"
+                  }
+                },
+                "Property": "Nhóm tiền gốc (CZK)"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tỷ lệ trạng thái xấu theo tiền gốc'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
