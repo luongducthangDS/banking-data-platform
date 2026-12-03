@@ -3,6 +3,7 @@
   "pageOrder": [
     "credit_risk",
     "risk_drivers",
+    "review_queue",
     "data_validation"
   ],
   "activePageName": "credit_risk"

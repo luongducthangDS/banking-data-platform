@@ -2,7 +2,7 @@
 
 End-to-end data platform for a retail bank, built on real anonymised banking data (PKDD'99 "Berka": a Czech bank, 1993–1998, 1,056,320 transactions, 4,500 accounts, 682 loans, 892 cards).
 
-**[CreditRisk Power BI portfolio](analytics/powerbi/credit-risk/README.md)** · Three report pages, 682 loans, and 8/8 DAX scenarios matched against SQL. Includes Power BI Desktop screenshots and the runnable project.
+**[CreditRisk Power BI portfolio](analytics/powerbi/credit-risk/README.md)** · Three analysis pages and a separate reconciliation page across 682 loans. All 12 DAX scenarios match SQL. Includes the runnable project and Power BI Desktop screenshots.
 
 Four modules, one `docker compose up`:
 

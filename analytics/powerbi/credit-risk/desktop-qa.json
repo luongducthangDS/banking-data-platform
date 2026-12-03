@@ -1,0 +1,98 @@
+[
+  {
+    "loans": 682,
+    "rate": 0.11143695014662756,
+    "scenario": "Toàn danh mục",
+    "id": 1,
+    "result": "Khớp",
+    "adverse": 76
+  },
+  {
+    "loans": 653,
+    "rate": 0.07656967840735068,
+    "scenario": "Không ghi nhận lãi phạt",
+    "id": 2,
+    "result": "Khớp",
+    "adverse": 50
+  },
+  {
+    "loans": 29,
+    "rate": 0.896551724137931,
+    "scenario": "Có lãi phạt trước cấp",
+    "id": 3,
+    "result": "Khớp",
+    "adverse": 26
+  },
+  {
+    "loans": 234,
+    "rate": 0.13247863247863248,
+    "scenario": "Đã kết thúc",
+    "id": 4,
+    "result": "Khớp",
+    "adverse": 31
+  },
+  {
+    "loans": 8,
+    "rate": null,
+    "scenario": "Đã kết thúc · có lãi phạt",
+    "id": 5,
+    "result": "Khớp",
+    "adverse": 7
+  },
+  {
+    "loans": 35,
+    "rate": 0.17142857142857143,
+    "scenario": "Năm 1996 · đã kết thúc",
+    "id": 6,
+    "result": "Khớp",
+    "adverse": 6
+  },
+  {
+    "loans": 0,
+    "rate": null,
+    "scenario": "Năm 1993 · còn hiệu lực",
+    "id": 7,
+    "result": "Khớp",
+    "adverse": 0
+  },
+  {
+    "loans": 82,
+    "rate": 0.2073170731707317,
+    "scenario": "Từ 300 nghìn CZK",
+    "id": 8,
+    "result": "Khớp",
+    "adverse": 17
+  },
+  {
+    "loans": 448,
+    "rate": 0.10044642857142858,
+    "scenario": "Còn hiệu lực",
+    "id": 9,
+    "result": "Khớp",
+    "adverse": 45
+  },
+  {
+    "loans": 21,
+    "rate": 0.9047619047619048,
+    "scenario": "Còn hiệu lực · có lãi phạt",
+    "id": 10,
+    "result": "Khớp",
+    "adverse": 19
+  },
+  {
+    "loans": 427,
+    "rate": 0.06088992974238876,
+    "scenario": "Còn hiệu lực · không lãi phạt",
+    "id": 11,
+    "result": "Khớp",
+    "adverse": 26
+  },
+  {
+    "loans": 79,
+    "rate": 0.20253164556962025,
+    "scenario": "Còn hiệu lực · từ 300 nghìn CZK",
+    "id": 12,
+    "result": "Khớp",
+    "adverse": 16
+  }
+]

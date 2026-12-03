@@ -66,7 +66,7 @@ table 'Đối soát SQL'
 		mode: import
 		source =
 				let
-				    Blob = Binary.Decompress(Binary.FromText("dZHLSkMxEIb3eYp5gLHkOslZd1lw1ZU7OUJTbGOR+gQu3OrajVK6UsEbCOcsBFN8j7yJyRGqbZXAMJnk//hnRuDwJN4EODoMHqapXdbIcZia5Rzq1CxwT+Q7OYmWkPeEEFpRZbjQRNIaYhIHPr6GEYz8GIJPzUOASVyMYZbz2/kmjBeWUWhy0uOWDFVkneZWGU6OKezHl99qmJ9+Pqb2ui7y5WwTVozJCmXx5SoyRliphbKVEkzj6jIu4Dg17xniY1O62il1vUmlUYnSm5LaOlpHx8yOBD7eoN70+Be4cB1aZIT7q/MpiKqiIl1dbX/MD//4Uga7iVuhpTPrqJhdM9W3necAfpzaizOYpPapg5ZJbpc7ajnM5TG2d6A4hzDy8T5A/2Cws3aNeevCZg8yL0jYn8C+AA==", BinaryEncoding.Base64), Compression.Deflate),
+				    Blob = Binary.Decompress(Binary.FromText("hZOxatxAEIb7fYp5gInZ2Z2d2a1dGlK5ShcucDpsy4c5P4GLtEmdJuG4yg7YicEgFYHo8HvoTbyrg7PPJ2MEg3al+fT//6wIj8+7nzV8+VxXcNa3qwlaPO6b1QImfbPED5TXEh2qoD0gIvaSgiUWcRrEODyquvt6CtNqBnXVN79rOO2WM5jn+1+LXZgtrOAx5JsDqxIkiUa26oOVaDwedn9fdsPi4vG2b39MSvtqvgsrwlxCV3TFJCGQOiavyZNhXH/rlnDSN/8ypOqa4mpva/DmPKOn4s071ijbGk3Ya4H/DzDZ1TgGLtyIikbw4/rqDCglKa3r769fzA/e0OUDDokrsYthW73RLdNv5PypoZr17ddLOO3buwFakny9PVDLZWKOsb0Gby3U06q7qeHw09He2Bnz1EmzBpcHRPpcTBrB27c+yRyRQ7FiLbM8u4mGRprGI95nD7OjbDaTk2UV2tYMpnHwyeasvscuKbHTzdmyYmNMySVl52NUMeTG6YvRVEdjYdSEJEO4LngSDuVnKAvzBA==", BinaryEncoding.Base64), Compression.Deflate),
 				    Columns = {"CaseKey", "Kịch bản", "CheckYear", "CheckStage", "CheckSignal", "CheckBand", "Khoản vay SQL", "Trạng thái xấu SQL", "Tỷ lệ hiện SQL"},
 				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),

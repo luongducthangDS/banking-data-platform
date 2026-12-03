@@ -243,6 +243,107 @@
       "loans": 82,
       "adverse": 17,
       "display_rate": 0.2073170731707317
+    },
+    {
+      "id": 9,
+      "scenario": "Còn hiệu lực",
+      "year": 0,
+      "stage": "Còn hiệu lực",
+      "signal": -1,
+      "band": 0,
+      "loans": 448,
+      "adverse": 45,
+      "display_rate": 0.10044642857142858
+    },
+    {
+      "id": 10,
+      "scenario": "Còn hiệu lực · có lãi phạt",
+      "year": 0,
+      "stage": "Còn hiệu lực",
+      "signal": 1,
+      "band": 0,
+      "loans": 21,
+      "adverse": 19,
+      "display_rate": 0.9047619047619048
+    },
+    {
+      "id": 11,
+      "scenario": "Còn hiệu lực · không lãi phạt",
+      "year": 0,
+      "stage": "Còn hiệu lực",
+      "signal": 0,
+      "band": 0,
+      "loans": 427,
+      "adverse": 26,
+      "display_rate": 0.06088992974238876
+    },
+    {
+      "id": 12,
+      "scenario": "Còn hiệu lực · từ 300 nghìn CZK",
+      "year": 0,
+      "stage": "Còn hiệu lực",
+      "signal": -1,
+      "band": 4,
+      "loans": 79,
+      "adverse": 16,
+      "display_rate": 0.20253164556962025
     }
-  ]
+  ],
+  "review_open": {
+    "overall": [
+      {
+        "group": 0,
+        "active_loans": 448,
+        "in_debt": 45,
+        "original_principal_d": 11217804,
+        "visible_rate": 0.10044642857142858
+      }
+    ],
+    "by_signal": [
+      {
+        "group": 0,
+        "active_loans": 427,
+        "in_debt": 26,
+        "original_principal_d": 7080156,
+        "visible_rate": 0.06088992974238876
+      },
+      {
+        "group": 1,
+        "active_loans": 21,
+        "in_debt": 19,
+        "original_principal_d": 4137648,
+        "visible_rate": 0.9047619047619048
+      }
+    ],
+    "by_band": [
+      {
+        "group": 1,
+        "active_loans": 58,
+        "in_debt": 1,
+        "original_principal_d": 36204,
+        "visible_rate": 0.017241379310344827
+      },
+      {
+        "group": 2,
+        "active_loans": 151,
+        "in_debt": 13,
+        "original_principal_d": 1286736,
+        "visible_rate": 0.08609271523178808
+      },
+      {
+        "group": 3,
+        "active_loans": 160,
+        "in_debt": 15,
+        "original_principal_d": 3638604,
+        "visible_rate": 0.09375
+      },
+      {
+        "group": 4,
+        "active_loans": 79,
+        "in_debt": 16,
+        "original_principal_d": 6256260,
+        "visible_rate": 0.20253164556962025
+      }
+    ]
+  }
 }

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "review_kpis",
+  "position": {
+    "x": 24,
+    "y": 188,
+    "width": 1232,
+    "height": 105,
+    "z": 4,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Khoản còn hiệu lực"
+                }
+              },
+              "queryRef": "Loans.Khoản còn hiệu lực",
+              "nativeQueryRef": "Khoản còn hiệu lực"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Khoản có nợ (D)"
+                }
+              },
+              "queryRef": "Loans.Khoản có nợ (D)",
+              "nativeQueryRef": "Khoản có nợ (D)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tỷ lệ có nợ đủ mẫu"
+                }
+              },
+              "queryRef": "Loans.Tỷ lệ có nợ đủ mẫu",
+              "nativeQueryRef": "Tỷ lệ có nợ đủ mẫu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tiền gốc khoản D (CZK)"
+                }
+              },
+              "queryRef": "Loans.Tiền gốc khoản D (CZK)",
+              "nativeQueryRef": "Tiền gốc khoản D (CZK)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    }
+  }
+}

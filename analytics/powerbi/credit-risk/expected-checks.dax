@@ -1,5 +1,5 @@
 // Run in DAX Query View after refreshing CreditRisk.pbip.
-// The eight scenarios must match SQL, including BLANK for the small and empty groups.
+// The 12 scenarios must match SQL, including BLANK for the small and empty groups.
 EVALUATE
 SUMMARIZECOLUMNS (
     'Đối soát SQL'[CaseKey],

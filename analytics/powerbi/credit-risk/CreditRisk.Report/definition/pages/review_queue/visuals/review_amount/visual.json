@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "review_amount",
+  "position": {
+    "x": 24,
+    "y": 309,
+    "width": 466,
+    "height": 318,
+    "z": 5,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Quy mô khoản vay"
+                    }
+                  },
+                  "Property": "Nhóm tiền gốc (CZK)"
+                }
+              },
+              "queryRef": "Quy mô khoản vay.Nhóm tiền gốc (CZK)",
+              "nativeQueryRef": "Nhóm tiền gốc (CZK)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tiền gốc khoản D (CZK)"
+                }
+              },
+              "queryRef": "Loans.Tiền gốc khoản D (CZK)",
+              "nativeQueryRef": "Tiền gốc khoản D (CZK)"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Khoản có nợ (D)"
+                }
+              },
+              "queryRef": "Loans.Khoản có nợ (D)",
+              "nativeQueryRef": "Khoản có nợ (D)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Khoản còn hiệu lực"
+                }
+              },
+              "queryRef": "Loans.Khoản còn hiệu lực",
+              "nativeQueryRef": "Khoản còn hiệu lực"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Quy mô khoản vay"
+                  }
+                },
+                "Property": "Nhóm tiền gốc (CZK)"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tiền gốc cấp ban đầu của khoản loại D'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

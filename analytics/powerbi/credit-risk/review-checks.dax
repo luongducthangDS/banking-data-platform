@@ -1,0 +1,29 @@
+// Compare with review_open in validation.json. Principal is the original issued amount.
+EVALUATE
+VAR BySignal =
+    SUMMARIZECOLUMNS (
+        'Lãi phạt trước cấp vay'[SignalKey],
+        "Active", [Khoản còn hiệu lực],
+        "InDebt", [Khoản có nợ (D)],
+        "OriginalPrincipalD", [Tiền gốc khoản D (CZK)],
+        "VisibleRate", [Tỷ lệ có nợ đủ mẫu]
+    )
+VAR ByBand =
+    SUMMARIZECOLUMNS (
+        'Quy mô khoản vay'[BandKey],
+        "Active", [Khoản còn hiệu lực],
+        "InDebt", [Khoản có nợ (D)],
+        "OriginalPrincipalD", [Tiền gốc khoản D (CZK)],
+        "VisibleRate", [Tỷ lệ có nợ đủ mẫu]
+    )
+RETURN
+    UNION (
+        ROW ( "Slice", "overall", "GroupKey", 0, "Active", [Khoản còn hiệu lực],
+            "InDebt", [Khoản có nợ (D)], "OriginalPrincipalD", [Tiền gốc khoản D (CZK)],
+            "VisibleRate", [Tỷ lệ có nợ đủ mẫu] ),
+        SELECTCOLUMNS ( BySignal, "Slice", "by_signal", "GroupKey", [SignalKey],
+            "Active", [Active], "InDebt", [InDebt], "OriginalPrincipalD", [OriginalPrincipalD], "VisibleRate", [VisibleRate] ),
+        SELECTCOLUMNS ( ByBand, "Slice", "by_band", "GroupKey", [BandKey],
+            "Active", [Active], "InDebt", [InDebt], "OriginalPrincipalD", [OriginalPrincipalD], "VisibleRate", [VisibleRate] )
+    )
+ORDER BY [Slice], [GroupKey]

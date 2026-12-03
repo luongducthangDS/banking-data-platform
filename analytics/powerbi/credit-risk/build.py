@@ -33,6 +33,10 @@ CHECKS = [
     (6, "Năm 1996 · đã kết thúc", 1996, "Đã kết thúc", -1, 0),
     (7, "Năm 1993 · còn hiệu lực", 1993, "Còn hiệu lực", -1, 0),
     (8, "Từ 300 nghìn CZK", 0, "Tất cả", -1, 4),
+    (9, "Còn hiệu lực", 0, "Còn hiệu lực", -1, 0),
+    (10, "Còn hiệu lực · có lãi phạt", 0, "Còn hiệu lực", 1, 0),
+    (11, "Còn hiệu lực · không lãi phạt", 0, "Còn hiệu lực", 0, 0),
+    (12, "Còn hiệu lực · từ 300 nghìn CZK", 0, "Còn hiệu lực", -1, 4),
 ]
 
 def qa_measure(measure):
@@ -63,6 +67,14 @@ MEASURES = {
         "VAR SegmentRate = [Tỷ lệ đủ mẫu]\n"
         "VAR Baseline = [Tỷ lệ cùng bộ lọc]\n"
         "RETURN IF ( NOT ISBLANK ( SegmentRate ), 100 * ( SegmentRate - Baseline ) )", "+0.0;-0.0;0.0"),
+    "Khoản còn hiệu lực": (
+        "CALCULATE ( [Số khoản vay], KEEPFILTERS ( 'Trạng thái'[Vòng đời] = \"Còn hiệu lực\" ) )", "#,0"),
+    "Khoản có nợ (D)": (
+        "CALCULATE ( [Số khoản vay], KEEPFILTERS ( 'Trạng thái'[StatusKey] = \"D\" ) )", "#,0"),
+    "Tỷ lệ có nợ đủ mẫu": (
+        "IF ( [Khoản còn hiệu lực] >= 10, DIVIDE ( [Khoản có nợ (D)], [Khoản còn hiệu lực] ) )", "0.0%"),
+    "Tiền gốc khoản D (CZK)": (
+        "CALCULATE ( [Tiền gốc cấp vay (CZK)], KEEPFILTERS ( 'Trạng thái'[StatusKey] = \"D\" ) ) + 0", "#,0"),
     "Khoản vay DAX": (qa_measure("Số khoản vay"), "#,0"),
     "Trạng thái xấu DAX": (qa_measure("Số khoản có trạng thái xấu"), "#,0"),
     "Tỷ lệ hiện DAX": (qa_measure("Tỷ lệ đủ mẫu"), "0.0%"),
@@ -99,10 +111,10 @@ def check_cases(db):
         order by c.CaseKey
     """).fetchall()
 
-def snapshot():
+def snapshot(raw_dir=RAW):
     with duckdb.connect() as db:
         for view, source in [("loans", "loan.asc"), ("transactions", "trans.asc")]:
-            db.read_csv(str(RAW / source), delimiter=";", header=True, all_varchar=True).create_view(view)
+            db.read_csv(str(raw_dir / source), delimiter=";", header=True, all_varchar=True).create_view(view)
         row_count = db.sql("select count(*) from transactions").fetchall()[0][0]
         assert row_count == 1056320, row_count
         rows = db.sql((ROOT / "extract.sql").read_text(encoding="utf-8")).fetchall()
@@ -128,6 +140,18 @@ def snapshot():
             """).fetchall()
         unique = db.sql("select count(distinct LoanKey) from Risk").fetchall()[0][0]
         cases = check_cases(db)
+        review = {}
+        for label, grouping in [("overall", "0"), ("by_signal", "SignalKey"), ("by_band", "BandKey")]:
+            review[label] = db.sql(f"""
+                select {grouping} as group_id, count(*) as active_loans,
+                    count(*) filter (where StatusKey = 'D') as in_debt,
+                    coalesce(sum(Principal) filter (where StatusKey = 'D'), 0)::bigint as original_principal_d,
+                    case when count(*) >= 10 then in_debt::double / active_loans end as visible_rate
+                from Risk
+                where StatusKey in ('C', 'D')
+                group by group_id
+                order by group_id
+            """).fetchall()
         cohorts = db.sql("""
             select GrantYear, BandKey, SignalKey, StatusKey, count(*) as LoanCount,
                    sum(Principal)::bigint as Principal
@@ -156,6 +180,11 @@ def snapshot():
         dict(zip(("id", "scenario", "year", "stage", "signal", "band", "loans", "adverse", "display_rate"), row, strict=True))
         for row in cases
     ]
+    result["review_open"] = {
+        label: [dict(zip(("group", "active_loans", "in_debt", "original_principal_d", "visible_rate"),
+                         row, strict=True)) for row in values]
+        for label, values in review.items()
+    }
     return result, dict([
         table(FACT, [("GrantYear", "int64"), ("BandKey", "int64"), ("SignalKey", "int64"),
                      ("StatusKey", "string"), ("LoanCount", "int64"), ("Principal", "int64")], cohorts),
@@ -324,6 +353,8 @@ def report_pages():
     count, adverse, rate, filtered, baseline, delta, principal = (field(FACT, x) for x in [
         "Số khoản vay", "Số khoản có trạng thái xấu", "Tỷ lệ trạng thái xấu",
         "Tỷ lệ đủ mẫu", "Tỷ lệ cùng bộ lọc", "Chênh lệch so với nền (đpt)", "Tiền gốc cấp vay (CZK)"])
+    open_count, open_debt, open_rate, open_principal = (field(FACT, name) for name in [
+        "Khoản còn hiệu lực", "Khoản có nợ (D)", "Tỷ lệ có nợ đủ mẫu", "Tiền gốc khoản D (CZK)"])
     check = field("Đối soát SQL", "Kịch bản")
     check_columns = [check, field("Đối soát SQL", "Khoản vay SQL"), field(FACT, "Khoản vay DAX"),
                      field("Đối soát SQL", "Trạng thái xấu SQL"), field(FACT, "Trạng thái xấu DAX"),
@@ -365,12 +396,29 @@ def report_pages():
               "Nền giữ bộ lọc năm, vòng đời và tiền gốc, bỏ chiều lãi phạt. Dưới 10 khoản, tỷ lệ nhóm và chênh lệch để trống.",
               "Kết quả mô tả trên dữ liệu quan sát. Cần so sánh các nhóm cùng thời gian theo dõi trước khi dùng tín hiệu."),
     ]
+    review = [
+        header("Ưu tiên rà soát", "Khoản vay còn hiệu lực tại thời điểm chốt dữ liệu · Ưu tiên theo số khoản loại D và tiền gốc cấp ban đầu."),
+        visual("review_year", "slicer", (24, 112, 214, 62), {"Values": [year]}, objects=dropdown),
+        visual("review_band", "slicer", (254, 112, 252, 62), {"Values": [band]}, objects=dropdown),
+        visual("review_signal", "slicer", (522, 112, 270, 62), {"Values": [signal]}, objects=dropdown),
+        visual("review_kpis", "cardVisual", (24, 188, 1232, 105),
+               {"Data": [open_count, open_debt, open_rate, open_principal]}, objects=cards),
+        visual("review_amount", "clusteredColumnChart", (24, 309, 466, 318),
+               {"Category": [band], "Y": [open_principal], "Tooltips": [open_debt, open_count]},
+               "Tiền gốc cấp ban đầu của khoản loại D", band),
+        visual("review_queue", "tableEx", (506, 309, 750, 318),
+               {"Values": [signal, open_count, open_debt, open_rate, open_principal]},
+               "So sánh hai nhóm theo lãi phạt trước cấp", signal),
+        notes("Loại D là khoản còn hiệu lực và có nợ tại thời điểm chốt.",
+              "Tiền gốc là số tiền cấp ban đầu. Tỷ lệ loại D chỉ hiện khi nhóm có ít nhất 10 khoản còn hiệu lực.",
+              "Xem đồng thời số khoản có nợ và tiền gốc để xác định nhóm cần rà, sau đó xác minh ở cấp từng hồ sơ."),
+    ]
     quality = [
-        header("Đối soát SQL và DAX", "Tám trường hợp kiểm tra từ dữ liệu nguồn đến kết quả trên report."),
-        text_box("workflow", (24, 112, 1232, 100), ("Từ giao dịch đến chỉ số", 15, True),
+        header("Đối soát SQL và DAX", "12 trường hợp kiểm tra từ dữ liệu nguồn đến kết quả trên báo cáo."),
+        text_box("workflow", (24, 108, 1232, 68), ("Từ giao dịch đến chỉ số", 15, True),
                  ("SQL đọc 1.056.320 giao dịch. Chỉ lấy lãi phạt phát sinh trước ngày cấp và giữ một dòng cho mỗi khoản vay.", 11, False),
                  ("Power Query nạp số liệu đã tổng hợp theo nhóm. Mô hình sao áp bộ lọc. DAX tính lại từng kịch bản.", 11, False)),
-        visual("qa_checks", "tableEx", (24, 226, 1232, 399), {"Values": check_columns},
+        visual("qa_checks", "tableEx", (24, 180, 1232, 455), {"Values": check_columns},
                "Kết quả SQL, kết quả DAX và trạng thái đối soát", check,
                {"total": [{"properties": {"show": literal("false")}}]}),
         notes("Thử ba trường hợp dễ làm sai báo cáo.",
@@ -378,6 +426,7 @@ def report_pages():
               "Bảng đối soát dùng kịch bản cố định để kiểm tra DAX độc lập với bộ lọc trên các trang phân tích."),
     ]
     return [("credit_risk", "Danh mục", overview), ("risk_drivers", "Tín hiệu trước cấp", drivers),
+            ("review_queue", "Ưu tiên rà soát", review),
             ("data_validation", "Đối soát SQL và DAX", quality)]
 
 def report(base_theme_source):
@@ -432,8 +481,9 @@ def main():
     parser.add_argument("--base-theme", type=Path, default=packaged_theme,
                         help="Power BI Desktop base theme, defaults to the packaged copy")
     parser.add_argument("--schema-cache", type=Path, help="Optional Microsoft JSON schemas cached by URI SHA-1")
+    parser.add_argument("--raw-dir", type=Path, default=RAW, help="Directory containing local Berka source files")
     args = parser.parse_args()
-    stats, tables = snapshot()
+    stats, tables = snapshot(args.raw_dir)
     model(tables)
     report(args.base_theme)
     write_json("validation.json", stats)

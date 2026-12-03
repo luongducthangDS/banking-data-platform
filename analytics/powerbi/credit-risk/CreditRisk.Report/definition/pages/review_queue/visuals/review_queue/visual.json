@@ -1,0 +1,146 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "review_queue",
+  "position": {
+    "x": 506,
+    "y": 309,
+    "width": 750,
+    "height": 318,
+    "z": 6,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lãi phạt trước cấp vay"
+                    }
+                  },
+                  "Property": "Tín hiệu"
+                }
+              },
+              "queryRef": "Lãi phạt trước cấp vay.Tín hiệu",
+              "nativeQueryRef": "Tín hiệu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Khoản còn hiệu lực"
+                }
+              },
+              "queryRef": "Loans.Khoản còn hiệu lực",
+              "nativeQueryRef": "Khoản còn hiệu lực"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Khoản có nợ (D)"
+                }
+              },
+              "queryRef": "Loans.Khoản có nợ (D)",
+              "nativeQueryRef": "Khoản có nợ (D)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tỷ lệ có nợ đủ mẫu"
+                }
+              },
+              "queryRef": "Loans.Tỷ lệ có nợ đủ mẫu",
+              "nativeQueryRef": "Tỷ lệ có nợ đủ mẫu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Loans"
+                    }
+                  },
+                  "Property": "Tiền gốc khoản D (CZK)"
+                }
+              },
+              "queryRef": "Loans.Tiền gốc khoản D (CZK)",
+              "nativeQueryRef": "Tiền gốc khoản D (CZK)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Lãi phạt trước cấp vay"
+                  }
+                },
+                "Property": "Tín hiệu"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'So sánh hai nhóm theo lãi phạt trước cấp'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

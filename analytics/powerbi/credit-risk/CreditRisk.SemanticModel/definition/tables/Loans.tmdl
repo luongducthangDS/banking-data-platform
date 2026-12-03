@@ -32,6 +32,22 @@ table 'Loans'
 		formatString: +0.0;-0.0;0.0
 		lineageTag: e34cf746-5863-54fc-8ac4-1e0b7bce03d8
 
+	measure 'Khoản còn hiệu lực' = CALCULATE ( [Số khoản vay], KEEPFILTERS ( 'Trạng thái'[Vòng đời] = "Còn hiệu lực" ) )
+		formatString: #,0
+		lineageTag: 5c63ecbe-bdff-597f-b788-3b86c9b415b7
+
+	measure 'Khoản có nợ (D)' = CALCULATE ( [Số khoản vay], KEEPFILTERS ( 'Trạng thái'[StatusKey] = "D" ) )
+		formatString: #,0
+		lineageTag: 24ae0381-da7f-5e44-87d8-e9d8d91f3802
+
+	measure 'Tỷ lệ có nợ đủ mẫu' = IF ( [Khoản còn hiệu lực] >= 10, DIVIDE ( [Khoản có nợ (D)], [Khoản còn hiệu lực] ) )
+		formatString: 0.0%
+		lineageTag: e7f6c8af-8334-5582-acba-30654bdd3954
+
+	measure 'Tiền gốc khoản D (CZK)' = CALCULATE ( [Tiền gốc cấp vay (CZK)], KEEPFILTERS ( 'Trạng thái'[StatusKey] = "D" ) ) + 0
+		formatString: #,0
+		lineageTag: 5bba99b9-3d03-512a-a351-c1f5f744d763
+
 	measure 'Khoản vay DAX' =
 			VAR CheckYear = SELECTEDVALUE ( 'Đối soát SQL'[CheckYear] )
 			VAR CheckStage = SELECTEDVALUE ( 'Đối soát SQL'[CheckStage] )
